@@ -5,10 +5,7 @@ define('DB_NAME', 'sports_equipment_db');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
-// $db_host = "sql111.infinityfree.com";
-// $db_name = "if0_40370301_sports_equipment_db";
-// $db_user = "if0_40370301";
-// $db_pass = "Bushraaa2093";
+
 // Create database connection
 try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASS);

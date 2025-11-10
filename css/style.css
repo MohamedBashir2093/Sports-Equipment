@@ -43,6 +43,7 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+  
 }
 
 /* Header Styles */
@@ -79,6 +80,10 @@ body {
     color: var(--white);
 }
 
+.main-nav {
+    position: relative;
+}
+
 .main-nav ul {
     display: flex;
     list-style: none;
@@ -101,6 +106,41 @@ body {
 .main-nav a.active {
     background-color: rgba(255, 255, 255, 0.1);
     color: var(--white);
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.hamburger-line {
+    width: 30px;
+    height: 3px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
 }
 
 .user-menu {
@@ -668,10 +708,49 @@ table tbody tr:last-child td {
         gap: 1rem;
     }
 
+    .hamburger {
+        display: flex;
+    }
+
     .main-nav ul {
-        flex-wrap: wrap;
+        position: fixed;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        flex-direction: column;
+        gap: 0;
+        padding: 1rem 0;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .main-nav ul.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-nav li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .main-nav a {
+        display: block;
+        padding: 1rem;
+        margin: 0 1rem;
+        border-radius: 0;
         justify-content: center;
-        gap: 1rem;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+        background-color: rgba(255, 255, 255, 0.1);
     }
 
     .user-menu {

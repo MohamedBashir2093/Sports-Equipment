@@ -14,6 +14,7 @@ if (!isset($_SESSION['user_id']) && basename($_SERVER['PHP_SELF']) != 'login.php
     <title><?php echo isset($page_title) ? $page_title . ' - ' : ''; ?>Sports Equipment Management System</title>
     <link rel="stylesheet" href="/sports_management/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="/sports_management/js/script.js" defer></script>
 </head>
 <body>
     <header class="main-header">
@@ -24,6 +25,11 @@ if (!isset($_SESSION['user_id']) && basename($_SERVER['PHP_SELF']) != 'login.php
             </div>
             <?php if (isset($_SESSION['user_id'])): ?>
             <nav class="main-nav">
+                <button class="hamburger" aria-label="Toggle navigation">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
                 <ul>
                     <li><a href="/sports_management/dashboard.php" class="<?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
                     <li><a href="/sports_management/equipment/" class="<?php echo strpos($_SERVER['PHP_SELF'], '/equipment/') !== false ? 'active' : ''; ?>"><i class="fas fa-tools"></i> Equipment</a></li>

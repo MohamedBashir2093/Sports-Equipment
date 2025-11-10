@@ -21,6 +21,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Confirm delete actions
     initializeDeleteConfirmations();
+    // Hamburger menu functionality
+    initializeHamburgerMenu();
 });
 
 function initializeFormValidation() {
@@ -273,6 +275,34 @@ function initializeDeleteConfirmations() {
             if (!confirm(message)) {
                 e.preventDefault();
             }
+function initializeHamburgerMenu() {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.main-nav ul');
+
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    }
+}
         });
     });
 }
